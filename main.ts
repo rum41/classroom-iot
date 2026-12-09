@@ -14,21 +14,14 @@ input.onButtonPressed(Button.B, function () {
     告警門檻 = 1
     basic.showNumber(告警門檻)
 })
+let 告警狀態 = 0
 let 溫度 = 0
 let 告警門檻 = 0
-KSRobot_IOT.Wifi_setup(
-SerialPin.P15,
-SerialPin.P8,
-"67",
-"0989013077",
-KSRobot_IOT.IOT_Config.STATION
-)
 basic.showIcon(IconNames.Heart)
 let strip = neopixel.create(DigitalPin.P16, 4, NeoPixelMode.RGB)
 strip.setBrightness(255)
 strip.showColor(neopixel.colors(NeoPixelColors.Red))
 告警門檻 = 32
-let 告警狀態 = 0
 basic.forever(function () {
     溫度 = input.temperature()
     if (溫度 >= 告警門檻) {
